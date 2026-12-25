@@ -45,7 +45,7 @@ function TestimonialCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-blue-400/25 opacity-30 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-100"
+        className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue-400)_25%,transparent)] opacity-30 transition-all duration-500 group-hover:scale-125 group-hover:opacity-100"
       />
       <span
         className="relative text-5xl font-medium leading-none text-[var(--color-blue)]/25 transition-colors duration-500 group-hover:text-[var(--color-blue)]/50"

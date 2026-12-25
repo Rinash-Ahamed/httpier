@@ -14,8 +14,8 @@ for (const [name, count, long] of [["short", 1, false], ["long-description", 1, 
   const invoice = fixture(count, long);
   if (long) invoice.support.customTerms = "Contact HTTPier with the affected page, steps to reproduce and screenshots. Requests are reviewed within the agreed scope.\n".repeat(count === 20 ? 8 : 1);
   let markup = renderToStaticMarkup(React.createElement(InvoiceDocument, { invoice }));
-  for (const path of ["/brand/httpier-mark.png", "/httpier_scan_pay_qr.png"]) {
-    const dataUrl = `data:image/png;base64,${(await readFile(`public${path}`)).toString("base64")}`;
+  for (const path of ["/brand/httpier-mark.webp", "/httpier_scan_pay_qr.png"]) {
+    const dataUrl = `data:image/${path.split(".").pop()};base64,${(await readFile(`public${path}`)).toString("base64")}`;
     markup = markup.replaceAll(path, dataUrl);
   }
   await writeFile(`${dir}/${name}.html`, `<!doctype html><html><head><meta charset="utf-8"><style>${styles}\n${printStyles}\nbody{font-family:Arial,sans-serif;margin:0}main{width:794px;margin:auto}</style></head><body><main>${markup}</main></body></html>`);

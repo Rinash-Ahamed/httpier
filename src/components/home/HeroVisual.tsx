@@ -123,11 +123,11 @@ export function HeroVisual() {
       <div className="relative h-full overflow-visible">
         <div className="absolute inset-x-[7%] bottom-[21%] top-[7%] rounded-[42%] bg-[radial-gradient(circle_at_50%_43%,rgba(255,255,255,0.98)_0%,rgba(239,246,255,0.82)_44%,rgba(238,242,255,0.35)_68%,transparent_78%)]" />
         <div className="absolute inset-x-[6%] bottom-[21%] top-[7%] bg-grid opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_73%)]" />
-        <div className="absolute -right-[18%] -top-[22%] size-[58%] rounded-full bg-[var(--origin-soft)] opacity-75 blur-3xl transition-colors duration-700" />
-        <div className="absolute -bottom-[24%] -left-[16%] size-[54%] rounded-full bg-cyan-100/70 blur-3xl" />
+        <div className="absolute -right-[18%] -top-[22%] size-[58%] soft-glow rounded-full opacity-75 [--glow:var(--origin-soft)] [transition:--glow_700ms]" />
+        <div className="absolute -bottom-[24%] -left-[16%] size-[54%] soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-cyan-100)_70%,transparent)]" />
 
         <div className="absolute left-1/2 top-[1%] z-30 flex h-10 w-max -translate-x-1/2 items-center rounded-full border border-blue-100/80 bg-white/90 px-3.5 shadow-[0_12px_35px_-22px_rgba(37,99,235,0.55)] backdrop-blur-md sm:h-11 sm:px-4">
-          <div className="flex items-center gap-2"><Image src="/brand/httpier-mark.png" alt="" width={30} height={20} className="h-4 w-auto" /><span className="font-mono-tight text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink)]">Origin of HTTPier</span></div>
+          <div className="flex items-center gap-2"><Image src="/brand/httpier-mark.webp" alt="" width={30} height={20} className="h-4 w-auto" /><span className="font-mono-tight text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink)]">Origin of HTTPier</span></div>
         </div>
 
         <div className="absolute inset-x-[-2%] bottom-[22%] top-[8%] overflow-visible sm:inset-x-[-5%]">

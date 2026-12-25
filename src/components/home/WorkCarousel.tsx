@@ -107,8 +107,8 @@ export function WorkCarousel({ projects }: WorkCarouselProps) {
       }}
     >
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.055)_1px,transparent_1px)] [background-size:42px_42px]" />
-      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[var(--color-blue)]/25 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-cyan-400/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue)_25%,transparent)] [--glow-spread:220px]" />
+      <div className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-cyan-400)_15%,transparent)] [--glow-spread:240px]" />
 
       <div className="absolute inset-x-0 top-5 z-30 flex items-center justify-between px-5 sm:top-7 sm:px-8">
         <p className="font-mono-tight text-[11px] uppercase tracking-[0.22em] text-white/55">

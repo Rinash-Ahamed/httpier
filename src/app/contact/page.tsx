@@ -16,9 +16,9 @@ const whatsappUrl = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=$
 export default function ContactPage() {
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(145deg,#f8fbff_0%,#eef7ff_46%,#f7f2ff_100%)] pb-20 pt-32 sm:pb-24 sm:pt-40">
-      <div className="pointer-events-none absolute -left-32 top-32 size-80 rounded-full bg-blue-400/20 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 top-12 size-80 rounded-full bg-violet-400/18 blur-[110px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 size-72 -translate-x-1/2 rounded-full bg-cyan-300/15 blur-[100px]" />
+      <div className="pointer-events-none absolute -left-32 top-32 size-80 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue-400)_20%,transparent)] [--glow-spread:200px]" />
+      <div className="pointer-events-none absolute -right-24 top-12 size-80 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-violet-400)_18%,transparent)] [--glow-spread:220px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 size-72 -translate-x-1/2 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-cyan-300)_15%,transparent)] [--glow-spread:200px]" />
 
       <div className="container-httpier relative">
         <div className="max-w-3xl">
@@ -42,8 +42,8 @@ export default function ContactPage() {
         <div className="mt-12 grid overflow-hidden rounded-[2rem] border border-white/80 bg-white/90 shadow-[0_30px_90px_-40px_rgba(37,99,235,0.38)] lg:bg-white/70 lg:backdrop-blur-xl lg:grid-cols-[0.72fr_1.28fr]">
           <Reveal className="h-full">
             <aside className="relative flex h-full min-h-80 flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#0b1220_0%,#102a56_58%,#164e63_100%)] p-7 text-white sm:p-9 lg:min-h-full">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-blue-500/35 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 -left-16 size-64 rounded-full bg-cyan-400/20 blur-3xl" />
+              <div className="pointer-events-none absolute -right-16 -top-16 size-56 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue-500)_35%,transparent)]" />
+              <div className="pointer-events-none absolute -bottom-20 -left-16 size-64 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-cyan-400)_20%,transparent)]" />
               <div className="relative">
                 <span className="inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 font-mono-tight text-[11px] uppercase tracking-[0.16em] text-cyan-200">
                   Clear ideas welcome

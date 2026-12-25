@@ -50,7 +50,7 @@ export default function ServicesPage() {
                     id={service.slug}
                     className="group relative flex h-full min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-xl border border-blue-300/15 bg-[#07101f] p-4 shadow-[0_22px_55px_-34px_rgba(15,23,42,0.7)] transition-[transform,border-color,background-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-[#0b1729] hover:shadow-[0_26px_70px_-30px_rgba(37,99,235,0.5)] sm:rounded-2xl sm:p-8"
                   >
-                    <div className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-[var(--color-blue)]/0 blur-3xl transition-colors duration-500 group-hover:bg-[var(--color-blue)]/20" />
+                    <div className="pointer-events-none absolute -right-20 -top-20 size-48 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue)_20%,transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                     <div className="relative flex items-center justify-between">
                       <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2.5 py-1 font-mono-tight text-[8px] font-medium uppercase tracking-[0.14em] text-cyan-200 sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.18em]">
                         {serviceLabels[index]}

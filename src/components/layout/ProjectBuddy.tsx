@@ -134,7 +134,7 @@ export function ProjectBuddy() {
               <div className="flex min-w-0 items-center gap-3">
                 <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl border border-cyan-300/25 bg-white/10">
                   <Image
-                    src="/buddy/hippy.png"
+                    src="/buddy/hippy.webp"
                     alt="Hippy, the HTTPier digital guide"
                     width={96}
                     height={96}
@@ -284,11 +284,11 @@ export function ProjectBuddy() {
         aria-expanded={isOpen}
         aria-controls="httpier-project-buddy"
         aria-label={isOpen ? "Close Hippy" : "Chat with Hippy"}
-        className="ml-auto flex h-13 items-center gap-2.5 rounded-full border border-blue-200 bg-white px-3.5 text-[13px] font-semibold text-[var(--color-ink)] shadow-[0_12px_34px_-14px_rgba(37,99,235,0.5)] transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-[0_16px_38px_-12px_rgba(37,99,235,0.6)]"
+        className="buddy-button ml-auto flex h-13 items-center rounded-full border border-blue-200 bg-white px-3.5 text-[13px] font-semibold text-[var(--color-ink)] shadow-[0_12px_34px_-14px_rgba(37,99,235,0.5)] transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-[0_16px_38px_-12px_rgba(37,99,235,0.6)]"
       >
         <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#dbeafe,#cffafe)]">
           <Image
-            src="/buddy/hippy.png"
+            src="/buddy/hippy.webp"
             alt=""
             width={72}
             height={72}
@@ -296,7 +296,9 @@ export function ProjectBuddy() {
             className="size-full object-contain p-0.5"
           />
         </span>
-        <span className="hidden sm:inline">Chat with Hippy</span>
+        <span className={isOpen ? "ml-2.5 hidden sm:inline" : "buddy-label"}>
+          <span>Chat with Hippy</span>
+        </span>
       </button>
     </div>
   );

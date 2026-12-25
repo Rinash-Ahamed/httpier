@@ -234,8 +234,7 @@ export function InvoiceBuilder({ initialInvoice, payment }: InvoiceBuilderProps)
               </div>
               <div className="sm:col-span-2">
                 <FieldLabel htmlFor="partner">Partner company</FieldLabel>
-                <input id="partner" maxLength={60} value={draft.partner ?? ""} onChange={updateText("partner")} className={inputClass} placeholder="Leave blank for a direct HTTPier invoice" aria-describedby="partner-help" />
-                <p id="partner-help" className="mt-1 text-xs text-[var(--color-ink-soft)]">Shown as &quot;HTTPier by ...&quot; on the invoice. Payment details stay HTTPier&apos;s.</p>
+                <input id="partner" maxLength={60} value={draft.partner ?? ""} onChange={updateText("partner")} className={inputClass} placeholder="Leave blank for a direct HTTPier invoice" />
               </div>
               <div className="sm:col-span-2">
                 <FieldLabel htmlFor="shortDescription">Short description</FieldLabel>

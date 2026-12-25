@@ -52,7 +52,7 @@ export function TechStack() {
           >
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-16 top-1/4 h-48 w-48 rounded-full bg-[var(--color-blue)]/15 blur-3xl"
+              className="pointer-events-none absolute -left-16 top-1/4 h-48 w-48 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue)_15%,transparent)]"
               animate={shouldAnimate ? { x: [0, 280, 0], y: [0, 180, 0] } : { x: 0, y: 0 }}
               transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
             />

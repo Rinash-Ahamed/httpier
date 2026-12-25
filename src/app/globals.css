@@ -248,7 +248,6 @@ body {
 .hero-gradient-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(72px);
   opacity: 0.2;
   transform: translate3d(0, 0, 0);
   will-change: transform;
@@ -259,7 +258,7 @@ body {
   right: 18%;
   width: min(42rem, 58vw);
   aspect-ratio: 1;
-  background: #3b82f6;
+  --glow: #3b82f6;
   animation: hero-gradient-drift-blue 18s ease-in-out infinite;
 }
 
@@ -268,7 +267,7 @@ body {
   bottom: -32%;
   width: min(38rem, 54vw);
   aspect-ratio: 1;
-  background: #22d3ee;
+  --glow: #22d3ee;
   animation: hero-gradient-drift-cyan 22s ease-in-out infinite;
 }
 
@@ -277,8 +276,30 @@ body {
   right: -16%;
   width: min(34rem, 46vw);
   aspect-ratio: 1;
-  background: #8b5cf6;
+  --glow: #8b5cf6;
   animation: hero-gradient-drift-violet 20s ease-in-out infinite;
+}
+
+/* Soft glows are drawn as gradients: blur filters are slow to scroll on modest GPUs. */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.soft-glow::before,
+.hero-gradient-orb::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--glow-spread, 128px) * -1);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 82%, transparent) 30%, color-mix(in srgb, var(--glow) 50%, transparent) 52%, color-mix(in srgb, var(--glow) 16%, transparent) 76%, transparent);
+}
+
+.hero-gradient-orb::before {
+  --glow-spread: 144px;
+  background: radial-gradient(closest-side, var(--glow) 42%, color-mix(in srgb, var(--glow) 82%, transparent) 55%, color-mix(in srgb, var(--glow) 50%, transparent) 70%, color-mix(in srgb, var(--glow) 16%, transparent) 85%, transparent);
 }
 
 .testimonial-track {
@@ -537,5 +558,50 @@ body {
   .invoice-support p {
     orphans: 2;
     widows: 2;
+  }
+}
+
+/* Hippy launcher: the mascot alone for 5 seconds, then the label for 3, repeating.
+   The grid track animates to the text's exact width, so the motion has no dead time. */
+.buddy-label {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-left: 0.625rem;
+  animation: buddy-label 8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.buddy-label > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.buddy-button:hover .buddy-label,
+.buddy-button:focus-visible .buddy-label {
+  animation: none;
+}
+
+@keyframes buddy-label {
+  0%, 60%, 100% {
+    grid-template-columns: 0fr;
+    margin-left: 0;
+    opacity: 0;
+  }
+  70%, 90% {
+    grid-template-columns: 1fr;
+    margin-left: 0.625rem;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy-label {
+    animation: none;
+  }
+
+  @media (width < 40rem) {
+    .buddy-label {
+      display: none;
+    }
   }
 }

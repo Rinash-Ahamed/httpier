@@ -20,7 +20,7 @@ export default async function LoginPage() {
       <div className="pointer-events-none absolute right-[8%] top-48 h-72 w-72 rounded-full bg-violet-400/10 blur-3xl" />
       <section className="relative mx-auto max-w-md rounded-[30px] border border-white/80 bg-white/90 p-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl sm:p-9">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-ink)]">
-          <Image src="/brand/httpier-mark.png" alt="" width={34} height={23} className="h-6 w-auto brightness-0 invert" />
+          <Image src="/brand/httpier-mark.webp" alt="" width={34} height={23} className="h-6 w-auto brightness-0 invert" />
         </div>
         <p className="mt-8 font-mono-tight text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-blue)]">
           HTTPier admin

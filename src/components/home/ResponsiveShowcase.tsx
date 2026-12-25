@@ -113,7 +113,7 @@ export function ResponsiveShowcase() {
     <section ref={sectionRef} className="relative overflow-hidden border-t border-white/10 bg-[var(--color-navy)] py-16 text-white sm:py-24">
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[var(--color-blue)]/15 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-20 h-80 w-80 soft-glow rounded-full [--glow:color-mix(in_oklab,var(--color-blue)_15%,transparent)]"
         animate={shouldAnimate ? { x: [0, 220, 0], y: [0, 90, 0] } : { x: 0, y: 0 }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />

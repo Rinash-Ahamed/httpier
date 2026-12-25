@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/home/CTASection";
 import { PrinciplesGrid } from "@/components/sections/PrinciplesGrid";
-import { BrandFilm } from "@/components/about/BrandFilm";
+import { BrandShowcase } from "@/components/about/BrandShowcase";
 import { FounderProfile } from "@/components/about/FounderProfile";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -70,31 +69,8 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.12} y={24} className="mt-10 sm:mt-14">
-            <BrandFilm />
-          </Reveal>
-
-          <Reveal delay={0.12} y={24} className="mt-8 sm:mt-10">
-            <a
-              href="/explodedview.png"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the detailed HTTPier mark illustration"
-              className="group block overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)] focus-visible:outline-offset-4"
-            >
-              <Image
-                src="/explodedview.png"
-                alt="Expanded HTTPier mark connecting clean code, modern UI and UX, design systems, performance, global reach, cloud infrastructure, a robust backend, and launch."
-                width={1536}
-                height={1024}
-                sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 64px), 1280px"
-                quality={82}
-                className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.01]"
-              />
-            </a>
-            <p className="mt-3 text-center font-mono-tight text-[11px] text-[var(--color-ink-soft)]/70 sm:hidden">
-              Tap the illustration to view every detail
-            </p>
+          <Reveal delay={0.12} y={24} className="mt-10 sm:mt-12">
+            <BrandShowcase />
           </Reveal>
         </div>
       </section>

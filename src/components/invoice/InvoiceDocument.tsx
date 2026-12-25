@@ -31,21 +31,19 @@ export function InvoiceDocument({ invoice, preview = false }: InvoiceDocumentPro
         <div className="pointer-events-none absolute -left-20 bottom-0 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5">
               <Image
-                src="/brand/httpier-mark.png"
+                src="/brand/httpier-mark.webp"
                 alt=""
                 width={42}
                 height={28}
                 className="h-7 w-auto"
               />
               <span className="font-mono-tight text-xl font-semibold tracking-tight">HTTPier</span>
+              {invoice.partner?.trim() && <p className="col-start-2 font-medium [overflow-wrap:anywhere]">by {invoice.partner.trim()}</p>}
             </div>
-            {invoice.partner?.trim() && <p className="mt-1.5 font-medium [overflow-wrap:anywhere]">by {invoice.partner.trim()}</p>}
             <p className="mt-3 max-w-xs text-[12px] leading-5 text-[var(--color-ink-soft)]">
               Better Web, By Design.
-              <br />
-              httpier.in
             </p>
           </div>
           <div className="sm:text-right">
@@ -55,8 +53,9 @@ export function InvoiceDocument({ invoice, preview = false }: InvoiceDocumentPro
             <h1 className="mt-2 text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
               {invoice.invoiceNumber || "Draft invoice"}
             </h1>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--color-ink-soft)] sm:justify-end">
+            <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1 text-xs text-[var(--color-ink-soft)] sm:justify-end">
               <span>Issued {formatInvoiceDate(invoice.invoiceDate)}</span>
+              <span aria-hidden="true">|</span>
               <span>Due {formatInvoiceDate(invoice.dueDate)}</span>
             </div>
           </div>
@@ -205,6 +204,7 @@ export function InvoiceDocument({ invoice, preview = false }: InvoiceDocumentPro
         <p className="mt-1 text-[11px] leading-5 text-[var(--color-ink-soft)]">
           Please include the invoice number in your payment reference.
         </p>
+        <p className="mt-1 text-[11px] leading-5 text-[var(--color-ink-soft)]">www.httpier.in</p>
       </footer>
     </article>
   );

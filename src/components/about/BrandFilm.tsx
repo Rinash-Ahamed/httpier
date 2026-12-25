@@ -57,7 +57,7 @@ export function BrandFilm() {
         className="relative aspect-video overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)]"
       >
         <Image
-          src="/brand/httpier-mark.png"
+          src="/brand/httpier-mark.webp"
           alt="HTTPier mark"
           fill
           sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 64px), 1280px"
@@ -77,7 +77,7 @@ export function BrandFilm() {
             onLoadedData={() => setIsReady(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${isReady ? "opacity-100" : "opacity-0"}`}
           >
-            <source src="/htppierhero.mp4" type="video/mp4" />
+            <source src="/httpierhero.mp4" type="video/mp4" />
             Your browser does not support embedded video.
           </video>
         )}
