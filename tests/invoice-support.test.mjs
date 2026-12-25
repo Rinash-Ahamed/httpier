@@ -136,3 +136,18 @@ test("UPI link percent-encodes spaces instead of using plus signs", () => {
   assert.match(url, /pn=HTTPier%20Studio/);
   assert.doesNotMatch(url, /\+/);
 });
+
+test("partner name is optional, shown on the invoice and kept in tokens", () => {
+  const previous = process.env.INVOICE_SIGNING_SECRET;
+  process.env.INVOICE_SIGNING_SECRET = "test-only-invoice-secret-at-least-32-characters";
+  try {
+    const render = (invoice) => renderToStaticMarkup(React.createElement(InvoiceDocument, { invoice }));
+    assert.doesNotMatch(render(fixture()), />by /);
+    assert.equal("partner" in validation.sanitizeInvoiceDraft({ ...fixture(), partner: "  " }), false);
+    const read = tokens.readInvoiceToken(tokens.createInvoiceToken({ ...fixture(), partner: "ProfitPro" }));
+    assert.equal(read.partner, "ProfitPro");
+    assert.match(render(read), />by ProfitPro</);
+  } finally {
+    if (previous === undefined) delete process.env.INVOICE_SIGNING_SECRET; else process.env.INVOICE_SIGNING_SECRET = previous;
+  }
+});

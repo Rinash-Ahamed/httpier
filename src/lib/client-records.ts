@@ -4,7 +4,7 @@ export type ClientStatus = (typeof clientStatuses)[number];
 export type ClientRecord = {
   id: string; name: string; company: string; email: string; phone: string;
   billingAddress: string; projectName: string; status: ClientStatus; notes: string;
-  agreedPaise: number; commissionPaise?: number; paidPaise: number; dueDate: string; createdAt: string; updatedAt: string;
+  agreedPaise: number; commissionPaise?: number; partner?: string; paidPaise: number; dueDate: string; createdAt: string; updatedAt: string;
 };
 export type PaymentRecord = {
   id: string; amountPaise: number; date: string; method: string; reference: string; notes: string; createdAt: string;

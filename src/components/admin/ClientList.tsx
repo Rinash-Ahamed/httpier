@@ -8,7 +8,7 @@ import { formatInr } from "@/lib/invoice-types";
 export function ClientList({ clients }: { clients: ClientRecord[] }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
-  const filtered = clients.filter((client) => (!status || client.status === status) && [client.name, client.company, client.email, client.phone, client.projectName].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const filtered = clients.filter((client) => (!status || client.status === status) && [client.name, client.company, client.email, client.phone, client.projectName, client.partner].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const agreed = clients.reduce((sum, client) => sum + client.agreedPaise, 0);
   const paid = clients.reduce((sum, client) => sum + client.paidPaise, 0);
   return <>
@@ -19,7 +19,7 @@ export function ClientList({ clients }: { clients: ClientRecord[] }) {
       <h2 className="mt-4 break-words text-xl font-semibold">{client.name}</h2><p className="mt-1 break-words text-sm text-slate-500">{client.company || "Individual client"}</p><p className="mt-3 break-words text-sm">{client.projectName || "Project not set"}</p>
       <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
         <div>Agreed fee<strong className="mt-1 block break-words text-sm text-slate-900">{formatInr(client.agreedPaise / 100)}</strong></div>
-        <div>Commission<strong className="mt-1 block break-words text-sm text-slate-900">{formatInr((client.commissionPaise ?? 0) / 100)}</strong></div>
+        <div>{client.partner ? `Commission · ${client.partner}` : "Commission"}<strong className="mt-1 block break-words text-sm text-slate-900">{formatInr((client.commissionPaise ?? 0) / 100)}</strong></div>
         <div>Received<strong className="mt-1 block break-words text-sm text-slate-900">{formatInr(client.paidPaise / 100)}</strong></div>
         <div>Balance<strong className="mt-1 block break-words text-sm text-blue-700">{formatInr((client.agreedPaise - client.paidPaise) / 100)}</strong></div>
       </div>

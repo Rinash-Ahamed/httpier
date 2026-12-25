@@ -41,6 +41,7 @@ export function InvoiceDocument({ invoice, preview = false }: InvoiceDocumentPro
               />
               <span className="font-mono-tight text-xl font-semibold tracking-tight">HTTPier</span>
             </div>
+            {invoice.partner?.trim() && <p className="mt-1.5 font-medium [overflow-wrap:anywhere]">by {invoice.partner.trim()}</p>}
             <p className="mt-3 max-w-xs text-[12px] leading-5 text-[var(--color-ink-soft)]">
               Better Web, By Design.
               <br />

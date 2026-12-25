@@ -26,12 +26,13 @@ export async function saveClientAction(_state: ClientActionState, form: FormData
     const commissionInput = form.get("commissionAmount");
     const commissionPaise = parseInr(commissionInput === null || commissionInput === "" ? "0" : commissionInput);
     if (commissionPaise === null) return { error: "Enter a valid commission amount of zero or more, with up to two decimal places." };
+    const partner = form.has("partner") ? text(form, "partner", 60) : "";
     const dueDate = text(form, "dueDate", 10);
     if (!name || (email && !isEmail(email)) || !clientStatuses.some((item) => item === status) || agreedPaise === null || (dueDate && !validDate(dueDate))) {
       return { error: "Enter a name, valid email, status, fee and due date." };
     }
     const data = {
-      name, email, status, agreedPaise, commissionPaise, dueDate,
+      name, email, status, agreedPaise, commissionPaise, partner, dueDate,
       company: text(form, "company", 160), phone: text(form, "phone", 40),
       billingAddress: text(form, "billingAddress", 1200), projectName: text(form, "projectName", 200),
       notes: text(form, "notes", 4000), updatedAt: new Date().toISOString(), updatedBy: session.uid,

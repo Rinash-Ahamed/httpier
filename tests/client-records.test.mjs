@@ -54,9 +54,15 @@ test("client commission is stored in paise without changing fees or payments", a
     form.set("commissionAmount", invalid);
     assert.match((await actions.saveClientAction({}, form)).error, /commission amount/);
   }
+  form.set("partner", " Example Partner ");
+  form.set("commissionAmount", "500.25");
+  await assert.rejects(actions.saveClientAction({}, form), /Redirected/);
+  assert.equal(saved.partner, "Example Partner");
+  form.delete("partner");
   form.delete("commissionAmount");
   await assert.rejects(actions.saveClientAction({}, form), /Redirected/);
   assert.equal(saved.commissionPaise, 0);
+  assert.equal(saved.partner, "");
 });
 
 test("INR validation uses integer paise and rejects ambiguous or invalid amounts", () => {

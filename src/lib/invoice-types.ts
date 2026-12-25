@@ -24,6 +24,8 @@ export type InvoiceDraft = {
   taxRate: number;
   amountPaid: number;
   support?: InvoiceSupport;
+  /** Company that passes this invoice to its own client. */
+  partner?: string;
 };
 
 export type InvoicePaymentDetails = {

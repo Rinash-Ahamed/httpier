@@ -31,6 +31,7 @@ export function sanitizeInvoiceDraft(value: unknown): InvoiceDraft {
   const invoice = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const rawItems = Array.isArray(invoice.items) ? invoice.items.slice(0, MAX_ITEMS) : [];
   const support = sanitizeInvoiceSupport(invoice.support);
+  const partner = text(invoice.partner, 60);
 
   return {
     clientName: text(invoice.clientName, 120),
@@ -48,6 +49,7 @@ export function sanitizeInvoiceDraft(value: unknown): InvoiceDraft {
     taxRate: amount(invoice.taxRate, 100),
     amountPaid: amount(invoice.amountPaid),
     ...(support ? { support } : {}),
+    ...(partner ? { partner } : {}),
   };
 }
 

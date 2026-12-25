@@ -233,6 +233,11 @@ export function InvoiceBuilder({ initialInvoice, payment }: InvoiceBuilderProps)
                 <input id="dueDate" type="date" value={draft.dueDate} onChange={updateText("dueDate")} className={inputClass} />
               </div>
               <div className="sm:col-span-2">
+                <FieldLabel htmlFor="partner">Partner company</FieldLabel>
+                <input id="partner" maxLength={60} value={draft.partner ?? ""} onChange={updateText("partner")} className={inputClass} placeholder="Leave blank for a direct HTTPier invoice" aria-describedby="partner-help" />
+                <p id="partner-help" className="mt-1 text-xs text-[var(--color-ink-soft)]">Shown as &quot;HTTPier by ...&quot; on the invoice. Payment details stay HTTPier&apos;s.</p>
+              </div>
+              <div className="sm:col-span-2">
                 <FieldLabel htmlFor="shortDescription">Short description</FieldLabel>
                 <textarea id="shortDescription" value={draft.shortDescription} onChange={updateText("shortDescription")} className={textareaClass} placeholder="A concise summary of the work covered by this invoice." />
               </div>
