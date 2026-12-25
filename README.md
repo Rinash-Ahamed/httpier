@@ -4,7 +4,7 @@ Production-ready marketing website for HTTPier, a web engineering studio.
 
 ## Stack
 
-- **Next.js 16.3** (App Router, Turbopack, RSC)
+- **Next.js 16** (App Router, Turbopack, RSC)
 - **React 19.2**
 - **TypeScript** (strict)
 - **Tailwind CSS 4.3** (CSS-based `@theme`, no config file needed)
@@ -23,6 +23,8 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run start    # serve the production build
 npm run lint      # eslint
+npm test          # node --test
+npm run version:bump patch  # or minor / major
 ```
 
 ## Structure
@@ -40,7 +42,7 @@ src/
     layout/              Header, Footer
     home/                 home-page sections
     sections/             shared cross-page sections (PageHero, WorkCard, ContactForm...)
-    ui/                    Button, Reveal, AmbientBackground, CustomCursor, ScrollProgress...
+    ui/                    Button, Reveal, AmbientBackground, AnimatedNumber...
   lib/
     data.ts               all site content - services, projects, process, tech, copy
 ```
@@ -73,7 +75,6 @@ project automatically creates its route).
   for protection shared across serverless instances.
 - `privacy` and `terms` pages contain placeholder copy - replace before
   launch.
-- The custom cursor and magnetic button effects are desktop/fine-pointer
-  only and respect `prefers-reduced-motion`.
-- Update `siteConfig` in `src/lib/data.ts` (URL, email, social links) before
+- The magnetic button effect only responds to mouse pointers.
+- Update `siteConfig` in `src/lib/data.ts` (URL, phone, email, social links) before
   deploying.

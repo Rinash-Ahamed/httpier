@@ -2,6 +2,7 @@ import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
+import { adminEmail } from "@/lib/admin-email";
 
 export function isFirebaseConfigured() {
   return Boolean(process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY);
@@ -19,6 +20,5 @@ export function firebaseAuth() { return getAuth(getFirebaseApp()); }
 export function firestore() { return getFirestore(getFirebaseApp()); }
 export function isAllowedAdmin(identity: { uid: string; email?: string }) {
   const uid = process.env.FIREBASE_ADMIN_UID?.trim();
-  const email = (process.env.FIREBASE_ADMIN_EMAIL || "ahamedrinash@gmail.com").trim().toLowerCase();
-  return uid ? identity.uid === uid : Boolean(email && identity.email?.toLowerCase() === email);
+  return uid ? identity.uid === uid : identity.email?.toLowerCase() === adminEmail();
 }

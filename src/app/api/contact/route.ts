@@ -1,7 +1,10 @@
 import nodemailer from "nodemailer";
-import { createHash } from "node:crypto";
+import { consumeRateLimits, requestIdentity } from "@/lib/rate-limit";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { siteConfig } from "@/lib/data";
+import { isEmail } from "@/lib/email";
+import { readCapped } from "@/lib/read-capped";
 import { parseContactEnquiry } from "@/lib/contact";
 import { createContactEmail } from "@/lib/contact-email";
 
@@ -9,8 +12,6 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 48 * 1024;
-// Best-effort per-instance throttling; shared across requests on a warm function.
-const attempts = new Map<string, { count: number; until: number }>();
 
 function json(body: object, status: number, headers?: Record<string, string>) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
@@ -26,26 +27,13 @@ export async function POST(request: Request) {
   }
 
   let input: unknown;
-  const reader = request.body?.getReader();
-  if (!reader) return json({ success: false, error: "Please complete the contact form." }, 400);
+  if (!request.body) return json({ success: false, error: "Please complete the contact form." }, 400);
   try {
-    let size = 0;
-    const chunks: Uint8Array[] = [];
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > MAX_BODY_BYTES) {
-        await reader.cancel();
-        return json({ success: false, error: "Your message is too long." }, 413);
-      }
-      chunks.push(value);
-    }
-    input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const body = await readCapped(request.body, MAX_BODY_BYTES);
+    if (!body) return json({ success: false, error: "Your message is too long." }, 413);
+    input = JSON.parse(body.toString("utf8"));
   } catch {
     return json({ success: false, error: "Please complete the contact form." }, 400);
-  } finally {
-    reader.releaseLock();
   }
 
   if (input && typeof input === "object" && "website" in input && input.website) {
@@ -54,23 +42,19 @@ export async function POST(request: Request) {
   const enquiry = parseContactEnquiry(input);
   if (!enquiry) return json({ success: false, error: "Please check your details and accept the Privacy Policy." }, 400);
 
-  const now = Date.now();
-  for (const [key, attempt] of attempts) if (attempt.until <= now) attempts.delete(key);
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const key = createHash("sha256").update(ip).digest("hex");
-  const previous = attempts.get(key);
-  if (previous && previous.count >= 5) {
-    return json({ success: false, error: "Please wait a few minutes before trying again." }, 429, { "Retry-After": String(Math.ceil((previous.until - now) / 1000)) });
+  try {
+    const limit = await consumeRateLimits([
+      { key: `contact:ip:${requestIdentity(request.headers)}`, limit: 5, seconds: 300 },
+      { key: "contact:global", limit: 100, seconds: 3600 },
+    ]);
+    if (!limit.allowed) return json({ success: false, error: "Please wait before trying again." }, 429, { "Retry-After": String(limit.retryAfter) });
+  } catch {
+    return json({ success: false, error: "Enquiries are temporarily unavailable. Please email us directly." }, 503);
   }
-  if (attempts.size >= 2000 && !previous) {
-    return json({ success: false, error: "Please try again shortly." }, 429, { "Retry-After": "60" });
-  }
-  attempts.set(key, { count: (previous?.count ?? 0) + 1, until: previous?.until ?? now + 5 * 60 * 1000 });
 
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS?.replace(/\s/g, "");
-  const recipient = process.env.CONTACT_TO_EMAIL?.trim() || "ahamedrinash@gmail.com";
-  const isEmail = (value: string) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
+  const recipient = process.env.CONTACT_TO_EMAIL?.trim() || siteConfig.email;
   if (!user || !pass || !isEmail(user) || !isEmail(recipient)) {
     console.error("[contact] Email configuration missing or invalid. Check SMTP_USER, SMTP_PASS and CONTACT_TO_EMAIL.");
     return json({ success: false, error: "Email is temporarily unavailable. Please email us directly." }, 503);

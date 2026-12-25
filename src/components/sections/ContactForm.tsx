@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { projectTypes, timelines } from "@/lib/data";
+import { projectTypes, siteConfig, timelines } from "@/lib/data";
+import { isEmail } from "@/lib/email";
 
 type FormState = {
   name: string;
@@ -34,14 +35,16 @@ function PillGroup({
   options,
   value,
   onChange,
+  invalid,
 }: {
   label: string;
   options: readonly string[];
   value: string;
   onChange: (v: string) => void;
+  invalid?: boolean;
 }) {
   return (
-    <fieldset>
+    <fieldset data-invalid={invalid || undefined}>
       <legend className="text-[14px] font-medium text-[var(--color-ink)]">{label}</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((option) => {
@@ -85,7 +88,7 @@ export function ContactForm() {
     if (!form.name.trim()) next.name = "Enter your name.";
     if (!form.email.trim()) {
       next.email = "Enter your email.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    } else if (!isEmail(form.email.trim())) {
       next.email = "Enter a valid email address.";
     }
     if (!form.goal.trim()) next.goal = "Tell us what you want to build.";
@@ -94,7 +97,7 @@ export function ContactForm() {
     setErrors(next);
     if (Object.keys(next).length) {
       requestAnimationFrame(() => {
-        formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid] button')?.focus();
       });
     }
     return Object.keys(next).length === 0;
@@ -310,6 +313,7 @@ export function ContactForm() {
           options={projectTypes}
           value={form.projectType}
           onChange={(v) => update("projectType", v)}
+          invalid={Boolean(errors.projectType)}
         />
         {errors.projectType && (
           <p className="mt-1.5 text-[13px] text-red-600">{errors.projectType}</p>
@@ -370,7 +374,7 @@ export function ContactForm() {
       {status === "error" && (
         <p role="alert" className="text-[14px] text-red-600">
           {submissionError || "We couldn't confirm your message was sent."} Your details are still here. Please try again or{" "}
-          <a href="mailto:ahamedrinash@gmail.com" className="underline underline-offset-4">email us directly</a>.
+          <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4">email us directly</a>.
         </p>
       )}
 

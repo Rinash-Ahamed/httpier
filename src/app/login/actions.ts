@@ -1,6 +1,8 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { adminEmail } from "@/lib/admin-email";
+import { consumeRateLimits, requestIdentity } from "@/lib/rate-limit";
 import { redirect } from "next/navigation";
 import {
   SESSION_COOKIE_NAME,
@@ -13,17 +15,18 @@ export type LoginState = {
   success?: string;
 };
 
-// Best-effort per-worker cooldown; Firebase also applies its own email quotas.
-let nextPasswordResetAt = 0;
-
 export async function resetAdminPasswordAction(): Promise<LoginState> {
   const apiKey = process.env.FIREBASE_WEB_API_KEY;
   if (!apiKey || !isFirebaseConfigured()) return { error: "Password reset is not configured on the server yet." };
-  if (Date.now() < nextPasswordResetAt) return { error: "Please wait a minute before requesting another reset email." };
-  nextPasswordResetAt = Date.now() + 60_000;
   try {
+    const limit = await consumeRateLimits([
+      { key: `reset:ip:${requestIdentity(await headers())}`, limit: 3, seconds: 900 },
+      { key: "reset:admin:minute", limit: 1, seconds: 60 },
+      { key: "reset:admin:hour", limit: 5, seconds: 3600 },
+    ]);
+    if (!limit.allowed) return { error: "Please wait a minute or longer before requesting another reset email." };
     // Never accept a recipient from the browser or send to a different address.
-    const email = (process.env.FIREBASE_ADMIN_EMAIL || "ahamedrinash@gmail.com").trim().toLowerCase();
+    const email = adminEmail();
     const account = await firebaseAuth().getUserByEmail(email);
     if (!isAllowedAdmin(account) || account.disabled) return { error: "Unable to reset the admin password. Please check the admin account configuration." };
     const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`, {
@@ -56,6 +59,10 @@ export async function loginAction(
 
   let token: string;
   try {
+    const limit = await consumeRateLimits([
+      { key: `login:ip:${requestIdentity(await headers())}`, limit: 10, seconds: 900 },
+    ]);
+    if (!limit.allowed) return { error: "Too many sign-in attempts. Please try again in 15 minutes." };
     const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email.trim(), password, returnSecureToken: true }),

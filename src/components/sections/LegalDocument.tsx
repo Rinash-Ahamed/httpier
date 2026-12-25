@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/data";
 import Link from "next/link";
 
 export type LegalSection = {
@@ -75,7 +76,7 @@ export function LegalDocument({ updated, introduction, summary, sections }: {
 
           <div className="mt-10 rounded-2xl bg-[var(--color-navy)] p-6 text-white sm:p-8">
             <p className="text-lg font-medium">Questions about this document?</p>
-            <p className="mt-2 text-[14px] leading-relaxed text-white/60">Send a message through the contact page or call +91 9489813846.</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-white/60">Send a message through the contact page or call {siteConfig.phoneDisplay}.</p>
             <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-[var(--color-navy)] transition-transform hover:-translate-y-0.5">
               Contact HTTPier
             </Link>

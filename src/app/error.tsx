@@ -5,13 +5,12 @@ import { Button } from "@/components/ui/Button";
 
 export default function Error({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
-    // In production this would report to an error-tracking service.
     console.error(error);
   }, [error]);
 
@@ -30,7 +29,7 @@ export default function Error({
       <div className="mt-8 flex gap-4">
         <button
           type="button"
-          onClick={() => reset()}
+          onClick={() => retry()}
           className="inline-flex items-center rounded-full bg-[linear-gradient(100deg,var(--color-blue)_0%,var(--color-cyan)_100%)] px-6 py-3.5 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(37,99,235,0.55)]"
         >
           Try again

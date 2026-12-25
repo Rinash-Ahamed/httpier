@@ -1,4 +1,5 @@
 import { projectTypes, timelines } from "@/lib/data";
+import { isEmail } from "@/lib/email";
 
 export type ContactEnquiry = {
   name: string;
@@ -24,7 +25,7 @@ export function parseContactEnquiry(value: unknown): ContactEnquiry | null {
   }
 
   if (!enquiry.name || /[\r\n]/.test(enquiry.name) || !enquiry.goal) return null;
-  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(enquiry.email)) return null;
+  if (!isEmail(enquiry.email)) return null;
   if (!projectTypes.some((type) => type === enquiry.projectType)) return null;
   if (enquiry.timeline && !timelines.some((timeline) => timeline === enquiry.timeline)) return null;
   return enquiry;

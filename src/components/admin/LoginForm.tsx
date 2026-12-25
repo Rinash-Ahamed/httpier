@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { submitKeepingValues } from "@/hooks/formActions";
 import { loginAction, resetAdminPasswordAction, type LoginState } from "@/app/login/actions";
 
 const initialState: LoginState = {};
@@ -12,7 +13,7 @@ export function LoginForm() {
 
   return (
     <div className="mt-8">
-    <form action={action} className="space-y-5">
+    <form action={action} onSubmit={submitKeepingValues(action)} className="space-y-5">
       <div>
         <label htmlFor="email" className="text-sm font-medium">Admin email</label>
         <input id="email" name="email" type="email" autoComplete="username" required autoFocus maxLength={254}

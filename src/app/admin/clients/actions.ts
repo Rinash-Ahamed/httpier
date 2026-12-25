@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin-auth";
 import { firestore } from "@/lib/firebase-admin";
+import { isEmail } from "@/lib/email";
 import { clientStatuses, paymentMethods, parseInr, validDate, type ClientActionState } from "@/lib/client-records";
 
 function text(form: FormData, key: string, max: number) {
@@ -26,7 +27,7 @@ export async function saveClientAction(_state: ClientActionState, form: FormData
     const commissionPaise = parseInr(commissionInput === null || commissionInput === "" ? "0" : commissionInput);
     if (commissionPaise === null) return { error: "Enter a valid commission amount of zero or more, with up to two decimal places." };
     const dueDate = text(form, "dueDate", 10);
-    if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || !clientStatuses.some((item) => item === status) || agreedPaise === null || (dueDate && !validDate(dueDate))) {
+    if (!name || (email && !isEmail(email)) || !clientStatuses.some((item) => item === status) || agreedPaise === null || (dueDate && !validDate(dueDate))) {
       return { error: "Enter a name, valid email, status, fee and due date." };
     }
     const data = {

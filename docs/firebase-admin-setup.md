@@ -37,8 +37,32 @@ and write. No Firebase SDK, tokens, or private keys are sent to public pages.
   `ahamedrinash@gmail.com`). No alternate recovery recipient is accepted. The
   account must match `FIREBASE_ADMIN_UID` when configured and must not be disabled.
   Firebase Authentication > Templates controls the reset email and hosted action
-  page. Reset requests use a best-effort per-worker 60-second cooldown in addition
-  to Firebase limits. The password changes only after completing the emailed link.
+  page. Production reset requests use shared Firestore limits: one per minute,
+  five per hour globally, and three per IP per 15 minutes. The password changes
+  only after completing the emailed link.
+
+### Shared abuse protection
+
+Production login, reset and contact requests use atomic counters in `_rateLimits`.
+Login allows ten attempts per IP per 15 minutes; contact allows five per IP per
+five minutes and 100 globally per hour. Counters store hashed identifiers, counts,
+expiry timestamps, and no passwords or raw IPs. Only Vercel's platform-provided
+`x-vercel-forwarded-for` is trusted in production on Vercel. Unknown identities
+share one bucket. Local development uses in-memory limits only.
+
+Firestore must be available with read/write service-account access; production
+requests fail closed if the limiter cannot be checked. Ensure the deployed rules
+deny browser access to `_rateLimits` (the supplied catch-all rule already does).
+Enable a Firestore TTL policy for the `_rateLimits` collection group's `expiresAt`
+field to clean expired counters automatically. Expiry is checked independently
+of TTL cleanup, so delayed deletion does not extend rate-limit windows.
+Counters incur Firestore reads/writes. Add Vercel firewall limits as perimeter
+protection against high-volume traffic before it reaches Firestore.
+
+Redeploy after the dependency updates. Next.js and Sharp are patched while the
+scoped `jwks-rsa` / `jose` compatibility override and Node 24 setting are retained.
+MFA enrollment and migration of existing invoice links remain separate work;
+do not enable Firebase MFA without adding the corresponding sign-in challenge UI.
 - `/admin/clients`: searchable client list, status filters and INR summaries for
   the most recently updated 200 records.
 - `/admin/clients/new`: client/company/contact/address details, project status,
@@ -56,6 +80,51 @@ Records are retained; there is no destructive delete action in this version.
 The existing invoice generator remains available. Its public links still contain
 invoice snapshots; they are not live views of client balances or automatically
 synced with these manually recorded payments.
+
+## Lead review workspace
+
+The primary workspace now focuses on qualified prospects, not new registrations.
+Add a researched business directly with its email, source and contact basis, then
+record niche, location, verified need, evidence, next action, follow-up date and
+last-contact date. Pipeline stages are Researching, Ready to contact, Contacted,
+Replied, Proposal, Won and Lost. These are manually maintained; opening a mail
+draft never marks a message sent or a reply received. Existing records are kept
+and appear as Researching until classified. Opted-out records stay suppressed.
+
+The 0-100 checklist awards 20 points each for service fit, evidenced verified need,
+current timing, verified contact and confirmed budget fit. It is an admin-entered
+prioritization aid, not a prediction or independent verification. Ready-to-contact
+and introduction approval require an email, contact basis, verified contact,
+verified need, problem text and evidence. Saving qualification clears introduction
+approval. Saved approved introductions open in the mail app without a quotation.
+Quotations remain available in a collapsed section for interested prospects and
+approval also requires qualification. Opt-out controls remain readily available
+under qualification, without entering quote details.
+
+The main list supports search, stage/due filters, priority/recent/follow-up sorting,
+and summary counts over the latest 200 records. CSV import
+remains a secondary sourcing tool. This does not add automatic web scraping,
+contact enrichment, paid subscriptions, email sending or scheduled follow-ups.
+
+`/admin/leads` imports up to 100 CSV records (100 KB) per transaction. Required
+columns, in order: `company,email,cin,website,source,permission`. Source and contact
+permission/basis are mandatory. The CSV sample uses fictional data. Obtain data
+through permitted sources; this workspace does not scrape MCA pages, buy leads,
+check websites automatically, or determine legal permission for you.
+
+Duplicate detection is by normalized email. Existing records, including opted-out
+contacts, are never overwritten by imports. Multiple emails for the same company
+are separate contacts and need manual review. Review notes must be verified by
+the administrator. Save scope, INR pricing, tax and validity, then explicitly
+approve before opening the saved quotation in your mail application. A saved edit
+clears approval. No background email sending or delivery tracking is implemented.
+The quotation is an email draft, not a hosted public quotation page or invoice.
+Register unsubscribe replies as **Opted out / Do not contact**; there is no
+automatic inbound-email processing. Approval and update actor/timestamps are
+stored. No client or invoice balances are modified by this workspace.
+
+Deploy `firestore.rules` (or verify equivalent deny rules) to protect `/leads`.
+No cloud configuration is changed automatically by local builds or tests.
 
 ## Verification limits
 

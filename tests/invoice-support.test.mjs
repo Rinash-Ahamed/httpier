@@ -130,3 +130,9 @@ test("short and multi-page content retain all services, financial totals and sup
     assert.deepEqual(types.calculateInvoiceTotals(safe), types.calculateInvoiceTotals({ ...safe, support: undefined }));
   }
 });
+
+test("UPI link percent-encodes spaces instead of using plus signs", () => {
+  const url = types.buildUpiPaymentUrl({ ...fixture(), payment: { upiId: "test@example", payeeName: "HTTPier Studio", mobile: "" } });
+  assert.match(url, /pn=HTTPier%20Studio/);
+  assert.doesNotMatch(url, /\+/);
+});

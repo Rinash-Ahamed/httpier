@@ -101,5 +101,6 @@ export function buildUpiPaymentUrl(invoice: InvoiceRecord) {
     tn: `Invoice ${invoice.invoiceNumber}`,
   });
 
-  return `upi://pay?${params.toString()}`;
+  // UPI apps do not all decode "+" as a space.
+  return `upi://pay?${params.toString().replace(/\+/g, "%20")}`;
 }

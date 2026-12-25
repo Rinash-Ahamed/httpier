@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/data";
 import { PageHero } from "@/components/sections/PageHero";
 import { LegalDocument, type LegalSection } from "@/components/sections/LegalDocument";
 import { createPageMetadata } from "@/lib/seo";
@@ -100,7 +101,7 @@ const sections: LegalSection[] = [
   {
     id: "contact",
     title: "Contact",
-    paragraphs: ["Questions about these terms can be submitted through httpier.in/contact or by calling +91 9489813846."],
+    paragraphs: [`Questions about these terms can be submitted through httpier.in/contact or by calling ${siteConfig.phoneDisplay}.`],
   },
 ];
 

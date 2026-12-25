@@ -64,7 +64,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-mono-tight text-[10px] uppercase tracking-[0.16em] text-cyan-200/65">Prefer a call?</p>
                   <a href={`tel:${siteConfig.phone}`} className="mt-1 inline-block text-[14px] text-white/85 transition-colors hover:text-cyan-200">
-                    +91 9489813846
+                    {siteConfig.phoneDisplay}
                   </a>
                 </div>
                 <div>

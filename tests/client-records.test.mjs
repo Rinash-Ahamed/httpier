@@ -42,7 +42,7 @@ test("client commission is stored in paise without changing fees or payments", a
     "next/navigation": { redirect() { throw new Error("Redirected"); } },
     "@/lib/admin-auth": { requireAdmin: async () => ({ uid: "admin" }) },
     "@/lib/firebase-admin": { firestore: () => ({ collection: () => ({ doc: () => ({ id: "client1", create: async (data) => { saved = data; } }) }) }) },
-    "@/lib/client-records": records,
+    "@/lib/client-records": records, "@/lib/email": load("src/lib/email.ts"),
   });
   const form = new FormData();
   for (const [key, value] of Object.entries({ id: "", name: "Test", email: "", status: "Lead", agreedAmount: "10000", commissionAmount: "500.25", dueDate: "", company: "", phone: "", billingAddress: "", projectName: "", notes: "" })) form.set(key, value);
@@ -83,7 +83,8 @@ test("admin allowlist rejects other Firebase users and pins access to UID when c
   const savedEmail = process.env.FIREBASE_ADMIN_EMAIL;
   const savedUid = process.env.FIREBASE_ADMIN_UID;
   try {
-    const firebase = load("src/lib/firebase-admin.ts", { "server-only": {}, "firebase-admin/app": {}, "firebase-admin/auth": {}, "firebase-admin/firestore": {} });
+    const firebase = load("src/lib/firebase-admin.ts", { "server-only": {}, "firebase-admin/app": {}, "firebase-admin/auth": {}, "firebase-admin/firestore": {},
+      "@/lib/admin-email": load("src/lib/admin-email.ts", { "@/lib/data": { siteConfig: {} } }) });
     process.env.FIREBASE_ADMIN_EMAIL = "ahamedrinash@gmail.com";
     delete process.env.FIREBASE_ADMIN_UID;
     assert.equal(firebase.isAllowedAdmin({ uid: "admin", email: "ahamedrinash@gmail.com" }), true);
@@ -114,7 +115,7 @@ test("payment writes are atomic, idempotent and reject overpayment", async () =>
   const actions = load("src/app/admin/clients/actions.ts", {
     "next/cache": { revalidatePath() {} }, "next/navigation": {},
     "@/lib/admin-auth": { requireAdmin: async () => { if (!allowed) throw new Error("Unauthorized"); return { uid: "admin" }; } },
-    "@/lib/firebase-admin": { firestore: () => store }, "@/lib/client-records": records,
+    "@/lib/firebase-admin": { firestore: () => store }, "@/lib/client-records": records, "@/lib/email": load("src/lib/email.ts"),
   });
   const form = (id, amount) => {
     const result = new FormData();

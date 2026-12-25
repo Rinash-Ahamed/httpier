@@ -4,20 +4,12 @@ import type { InvoiceDraft } from "@/lib/invoice-types";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getPaymentDetails } from "@/lib/payment-config";
 import { createDefaultSupport } from "@/lib/invoice-support";
+import { indiaDate } from "@/lib/client-records";
 
 export const metadata: Metadata = {
   title: "New invoice",
   robots: { index: false, follow: false },
 };
-
-function dateInputValue(date: Date) {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(date);
-}
 
 export default async function NewInvoicePage() {
   await requireAdmin();
@@ -25,7 +17,7 @@ export default async function NewInvoicePage() {
   const now = new Date();
   const dueDate = new Date(now);
   dueDate.setDate(dueDate.getDate() + 14);
-  const dateStamp = dateInputValue(now).replaceAll("-", "");
+  const dateStamp = indiaDate(now).replaceAll("-", "");
   const initialInvoice: InvoiceDraft = {
     clientName: "",
     companyName: "",
@@ -33,8 +25,8 @@ export default async function NewInvoicePage() {
     email: "",
     billingAddress: "",
     invoiceNumber: `HTP-${dateStamp}-011`,
-    invoiceDate: dateInputValue(now),
-    dueDate: dateInputValue(dueDate),
+    invoiceDate: indiaDate(now),
+    dueDate: indiaDate(dueDate),
     projectName: "",
     shortDescription: "",
     items: [

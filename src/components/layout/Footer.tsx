@@ -189,7 +189,7 @@ export function Footer() {
             </p>
             <div className="mt-2 space-y-1.5">
               <a href={`tel:${siteConfig.phone}`} className="inline-flex py-0.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
-                +91 9489813846
+                {siteConfig.phoneDisplay}
               </a>
               <Link
                 href="/contact"

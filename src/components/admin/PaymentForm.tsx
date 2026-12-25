@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState } from "react";
+import { submitKeepingValues, useResetOnSuccess } from "@/hooks/formActions";
 import { recordPaymentAction } from "@/app/admin/clients/actions";
 import { paymentMethods, type ClientActionState } from "@/lib/client-records";
 
@@ -9,10 +10,9 @@ const field = "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py
 
 export function PaymentForm({ clientId, paymentId, balancePaise, today }: { clientId: string; paymentId: string; balancePaise: number; today: string }) {
   const [state, action, pending] = useActionState(recordPaymentAction, initial);
-  const ref = useRef<HTMLFormElement>(null);
-  useEffect(() => { if (state.success) ref.current?.reset(); }, [state]);
+  const ref = useResetOnSuccess(state);
   return (
-    <form ref={ref} action={action}>
+    <form ref={ref} action={action} onSubmit={submitKeepingValues(action)}>
       <input type="hidden" name="clientId" value={clientId} />
       <input type="hidden" name="paymentId" value={paymentId} />
       <fieldset disabled={pending || balancePaise <= 0} className="grid min-w-0 gap-4 sm:grid-cols-2">

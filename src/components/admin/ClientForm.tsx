@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { submitKeepingValues } from "@/hooks/formActions";
 import { saveClientAction } from "@/app/admin/clients/actions";
 import { clientStatuses, type ClientRecord, type ClientActionState } from "@/lib/client-records";
 
@@ -10,7 +11,7 @@ const initial: ClientActionState = {};
 export function ClientForm({ client }: { client?: ClientRecord }) {
   const [state, action, pending] = useActionState(saveClientAction, initial);
   return (
-    <form action={action}>
+    <form action={action} onSubmit={submitKeepingValues(action)}>
       <input type="hidden" name="id" value={client?.id || ""} />
       <fieldset disabled={pending} className="grid min-w-0 gap-5 sm:grid-cols-2">
         <label className="text-sm font-medium">Client name *<input name="name" required maxLength={120} defaultValue={client?.name} autoComplete="name" className={field} /></label>

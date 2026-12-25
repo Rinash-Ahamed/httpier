@@ -39,6 +39,14 @@ export function Header() {
     };
   }, [menuOpen]);
 
+  // The mobile menu is hidden at the desktop breakpoint; close it so scrolling is not left locked.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
+
   function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
     setMenuOpen(false);
     if (scrollWithinCurrentPage(href)) {

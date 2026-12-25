@@ -5,6 +5,8 @@ export const siteConfig = {
     "HTTPier is a web engineering studio building high-performance websites, web applications, SaaS products and e-commerce experiences engineered for speed, clarity and growth.",
   url: "https://httpier.in",
   phone: "+919489813846",
+  phoneDisplay: "+91 9489813846",
+  email: "ahamedrinash@gmail.com",
   instagram: "https://www.instagram.com/httpier.in",
 };
 

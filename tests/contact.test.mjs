@@ -70,7 +70,12 @@ test("contact endpoint confirms only SMTP acceptance and handles failures safely
   let sent = 0;
   let message;
   let mode = "accepted";
+  const attempts = new Map();
   const route = createLoader({
+    "@/lib/rate-limit": {
+      requestIdentity: (headers) => headers.get("x-forwarded-for"),
+      consumeRateLimits: async (rules) => { const count = (attempts.get(rules[0].key) ?? 0) + 1; attempts.set(rules[0].key, count); return { allowed: count <= 5, retryAfter: 300 }; },
+    },
     nodemailer: {
       createTransport: () => ({
         sendMail: async (options) => {
